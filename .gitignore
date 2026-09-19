@@ -1,0 +1,5 @@
+.shipstudio/
+.wrangler/
+dist-ui/
+node_modules/
+src/generated/

@@ -1,0 +1,35 @@
+{
+  "name": "swiss-transport-mcp-server",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build:ui": "vite build && node scripts/embed-html.mjs",
+    "build": "npm run build:ui && vue-tsc --noEmit -p tsconfig.ui.json && tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "dev": "npm run build:ui && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.0",
+    "@modelcontextprotocol/server": "2.0.0",
+    "agents": "0.24.0",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.0",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^5.0.1",
+    "vue": "^3.5.43",
+    "vue-tsc": "^3.3.11",
+    "wrangler": "^4.135.0"
+  }
+}
